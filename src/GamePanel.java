@@ -1,3 +1,5 @@
+
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -6,6 +8,12 @@ public class GamePanel extends JPanel {
     public static final int HEIGHT=800;
     private final Timer timer1;
     private final Player player1=new Player(600,380);
+    private final Enemy[] enemies = {
+            new Enemy(200, 150),
+            new Enemy(400, 200),
+            new Enemy(300, 350),
+            new Enemy(500, 100)
+    };
     private final KeyInput keyInput=new KeyInput();
     public GamePanel(){
         setPreferredSize(new Dimension(WIDTH,HEIGHT));
@@ -26,6 +34,14 @@ public class GamePanel extends JPanel {
 
     private void update() {
         player1.move(keyInput.getDirectionX(),keyInput.getDirectionY());
+        if (player1.isDead()) {
+            System.out.println("Игрок погиб");
+        }
+        for (Enemy enemy : enemies) {
+            if (player1.getBounds().intersects(enemy.getBounds())){
+                player1.takeDamage(1);
+            }
+        }
 
     }
 
@@ -33,6 +49,11 @@ public class GamePanel extends JPanel {
     protected void paintComponent(Graphics graphics){
         super.paintComponent(graphics);
         player1.draw(graphics);
+        for (Enemy enemy : enemies) {
+            enemy.draw(graphics);
+        }
+        graphics.setColor(Color.WHITE);
+        graphics.drawString("HP: " + player1.getHp(), 20, 30);
 
     }
 }
