@@ -44,12 +44,7 @@ public class Player {
         }
     }
     public boolean isDead() {
-        if (hp<=0){
-            return true;
-        }
-        else{
-            return false;
-        }
+        return hp<=0;
     }
     public int getHp() {
         return hp;

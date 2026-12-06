@@ -9,16 +9,16 @@ public class GamePanel extends JPanel {
     private final Timer timer1;
     private final Player player1=new Player(600,380);
     private final Enemy[] enemies = {
-            new Enemy(200, 150),
-            new Enemy(400, 200),
-            new Enemy(300, 350),
-            new Enemy(500, 100)
+            new Enemy(200, 150,10),
+            new Enemy(400, 200,10),
+            new Enemy(300, 350,10),
+            new Enemy(500, 100,10)
     };
     private final KeyInput keyInput=new KeyInput();
     public GamePanel(){
         setPreferredSize(new Dimension(WIDTH,HEIGHT));
         setBackground(new Color(40,90,50));
-        timer1=new Timer(16,e -> tick());
+        timer1=new Timer(16,event -> tick());
         addKeyListener(keyInput);
         setFocusable(true);
     }
@@ -27,7 +27,7 @@ public class GamePanel extends JPanel {
         timer1.start();
     }
 
-    public void tick(){
+    private void tick(){
         update();
         repaint();
     }
@@ -54,6 +54,5 @@ public class GamePanel extends JPanel {
         }
         graphics.setColor(Color.WHITE);
         graphics.drawString("HP: " + player1.getHp(), 20, 30);
-
     }
 }
