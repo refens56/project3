@@ -50,10 +50,16 @@ public class GamePanel extends JPanel {
 
     public void start() {
         timer.start();
+        requestFocusInWindow();
     }
 
+
     private void tick() {
-        update();
+        if (gameState == GameState.MENU) {
+            mainMenu.update();
+        } else {
+            update();
+        }
         repaint();
     }
 
@@ -73,6 +79,11 @@ public class GamePanel extends JPanel {
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
+        Graphics2D graphics2D = (Graphics2D) graphics;
+        if (gameState == GameState.MENU) {
+            mainMenu.draw(graphics2D);
+            return;
+        }
         player.draw(graphics);
         for (Enemy enemy : enemies) {
             enemy.draw(graphics);

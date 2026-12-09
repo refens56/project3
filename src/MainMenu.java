@@ -1,28 +1,33 @@
 import java.awt.*;
 
 public class MainMenu {
-    public static final int PLAY=0;
-    public static final int EXIT=1;
-    public static final int BUTTON_WIDTH=320;
-    public static final int BUTTON_HEIGHT=64;
-    public static final int BUTTON_GAP=90;
-    public static final int FIRST_BUTTON_Y=380;
-    private final String[] items={"PLAY","EXIT"};
-    private int animationTime=0;
-    private int selectedIndex=0;
+    public static final int PLAY = 0;
+    public static final int EXIT = 1;
+    public static final int BUTTON_WIDTH = 320;
+    public static final int BUTTON_HEIGHT = 64;
+    public static final int BUTTON_GAP = 90;
+    public static final int FIRST_BUTTON_Y = 380;
+    private final String[] items = {"PLAY", "EXIT"};
+    private int animationTime = 0;
+    private int selectedIndex = 0;
 
-    public void update(){
+    public void update() {
         animationTime++;
     }
-    public void moveUp(){
-        selectedIndex=(selectedIndex-1+ items.length)% items.length;
+
+    public void moveUp() {
+
+        selectedIndex = (selectedIndex - 1 + items.length) % items.length;
     }
-    public void moveDown(){
-        selectedIndex=(selectedIndex+1)% items.length;
+
+    public void moveDown() {
+        selectedIndex = (selectedIndex + 1) % items.length;
     }
-    public int getSelectIndex(){
+
+    public int getSelectIndex() {
         return selectedIndex;
     }
+
     public boolean selectAt(Point mousePoint) {
         for (int index = 0; index < items.length; index++) {
             if (getButtonBounds(index).contains(mousePoint)) {
@@ -54,8 +59,7 @@ public class MainMenu {
     private void drawBackground(Graphics2D graphics) {
         Color topColor = new Color(20, 20, 60);
         Color bottomColor = new Color(20, 70, 40);
-        graphics.setPaint(new GradientPaint(0, 0, topColor, 0, GamePanel.HEIGHT,
-                bottomColor));
+        graphics.setPaint(new GradientPaint(0, 0, topColor, 0, GamePanel.HEIGHT, bottomColor));
         graphics.fillRect(0, 0, GamePanel.WIDTH, GamePanel.HEIGHT);
     }
 
@@ -93,7 +97,8 @@ public class MainMenu {
         graphics.setFont(new Font("SansSerif", Font.BOLD, 30));
         graphics.setColor(textColor);
         int textY = bounds.y + bounds.height / 2 + 10;
-        drawCenteredText(graphics, items[index], bounds.x + bounds.width / 2, textY);
+        int textX = bounds.x + bounds.width / 2;
+        drawCenteredText(graphics, items[index],textX , textY);
     }
 
     private void drawHint(Graphics2D graphics) {
