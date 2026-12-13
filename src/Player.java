@@ -1,17 +1,15 @@
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-public class Player {
-    private double x;
-    private double y;
-    private final int size = 48;
+public class Player extends Entity {
     private final double speed = 4;
-    private int hp = 6;
-    private final BufferedImage sprite = Sprites.load("prince_down_1");
+    private final BufferedImage sprite = Sprites.load("prince_right_0.png");
     private boolean facingLeft = false;
-
+    private static final int INVISIBLE_TICKS=60;
+    private int invisibleTicks=0;
 
     public Player(double startX, double startY) {
+        super(startX, startY, 6, 64);
         this.x = startX;
         this.y = startY;
 
@@ -28,52 +26,32 @@ public class Player {
         if (directionX < 0) facingLeft = true;
 
 
+
     }
 
     public void draw(Graphics graphics) {
-        int drawX = (int) x;
-        int drawY =(int) y;
+        boolean hidden=invisibleTicks/6%2==1;
+        if (hidden) return;
         if (sprite == null) {
             graphics.setColor(Color.YELLOW);
-            graphics.fillRect(drawX, drawY, size, size);
+            graphics.fillRect((int) x, (int) y, size, size);
             return;
         }
 
-        int width = sprite.getWidth();
-        int height = sprite.getHeight();
-
-        graphics.drawImage(sprite,drawX+size,drawY,drawX,drawY+size,0,0,width,height,null);
-    }
-
-    public void takeDamage(int amount) {
-        if (hp - amount >= 0) {
-            hp -= amount;
-            System.out.println("Получен урон " + amount);
-        } else {
-            hp = 0;
-        }
+        drawSprite(graphics, sprite,facingLeft);
     }
 
     public void heal(int amount) {
-        if (hp + amount <= 12) {
-            hp += amount;
-            System.out.println("Получено здоровье " + amount);
-        } else {
-            hp = 12;
-        }
+        hp=Math.min(12,hp+amount);
     }
 
-    public boolean isDead() {
-        return hp <= 0;
+    public void updateTimers(){
+        if (invisibleTicks>0) invisibleTicks--;
     }
-
-    public int getHp() {
-        return hp;
+    @Override
+    public void takeDamage(int amount){
+        if (invisibleTicks>0) return;
+        super.takeDamage(amount);
+        invisibleTicks=INVISIBLE_TICKS;
     }
-
-    public Rectangle getBounds() {
-        return new Rectangle((int) x, (int) y, size, size);
-    }
-
-
 }

@@ -65,13 +65,16 @@ public class GamePanel extends JPanel {
 
     private void update() {
         player.move(keyInput.getDirectionX(), keyInput.getDirectionY());
+        player.updateTimers();
         if (player.isDead()) {
             System.out.println("Игрок погиб");
         }
         for (Enemy enemy : enemies) {
+            enemy.chase(player);
             if (player.getBounds().intersects(enemy.getBounds())) {
                 player.takeDamage(1);
             }
+
         }
 
     }

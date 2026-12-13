@@ -1,4 +1,5 @@
 import java.awt.*;
+import java.awt.image.BufferedImage;
 
 public abstract class Entity {
     protected double x;
@@ -14,12 +15,7 @@ public abstract class Entity {
 
     }
     public void takeDamage(int amount){
-        if (hp-amount>=0){
-            hp-=amount;
-        }
-        else{
-            hp=0;
-        }
+        hp=Math.max(0,hp-amount);
     }
     public boolean isDead() {
         return hp<=0;
@@ -31,4 +27,20 @@ public abstract class Entity {
         return new Rectangle((int) x, (int) y, size, size);
     }
     public abstract void draw(Graphics graphics);
+    public double getCenteredX(){
+        return x+size/2.0;
+    }
+    public double getCenteredY(){
+        return y+size/2.0;
+    }
+    protected void drawSprite(Graphics graphics, BufferedImage sprite,boolean facingLeft){
+        int drawX = (int) x;
+        int drawY =(int) y;
+        if (facingLeft) {
+            graphics.drawImage(sprite, drawX + size,drawY ,drawX ,drawY + size , 0, 0, sprite.getWidth(), sprite.getHeight(), null);
+        } else {
+            graphics.drawImage(sprite, drawX , drawY, size, size, null);
+        }
+    }
+
 }
