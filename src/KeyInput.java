@@ -22,16 +22,16 @@ public class KeyInput extends KeyAdapter {
 
     }
     public int getDirectionX(){
-        int dir1=0;
-        if (leftPressed) dir1-=1;
-        if (rightPressed) dir1+=1;
-        return dir1;
+        int directionX=0;
+        if (leftPressed) directionX-=1;
+        if (rightPressed) directionX+=1;
+        return directionX;
     }
     public int getDirectionY(){
-        int dir2=0;
-        if (downPressed) dir2+=1;
-        if (upPressed) dir2-=1;
-        return dir2;
+        int directionY=0;
+        if (downPressed) directionY+=1;
+        if (upPressed) directionY-=1;
+        return directionY;
     }
 
 }

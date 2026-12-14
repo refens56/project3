@@ -1,5 +1,6 @@
 
-
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.*;
 import java.awt.*;
 
@@ -8,12 +9,11 @@ public class GamePanel extends JPanel {
     public static final int HEIGHT = 800;
     private final Timer timer;
     private final Player player = new Player(600, 380);
-    private final Enemy[] enemies = {
-            new Enemy(200, 150, 10),
-            new Enemy(400, 200, 10),
-            new Enemy(300, 350, 10),
-            new Enemy(500, 100, 10)
-    };
+    private final List<Enemy> enemies = new ArrayList<>(List.of(new Enemy(200, 150, 10, 2.0, "wolf_0.png"),
+            new Enemy(400, 200, 8, 1.0, "gnome_0.png"),
+            new Enemy(300, 350, 20, 0.7, "bear_0.png"),
+            new Enemy(500, 100, 10, 2.0, "wolf_0.png")));
+
     private final KeyInput keyInput = new KeyInput();
     private GameState gameState = GameState.MENU;
     private final MainMenu mainMenu = new MainMenu();
@@ -39,11 +39,10 @@ public class GamePanel extends JPanel {
         gameState = GameState.MENU;
     }
 
-    public void chooseMenuItem(){
-        if (mainMenu.getSelectIndex()==MainMenu.PLAY){
+    public void chooseMenuItem() {
+        if (mainMenu.getSelectIndex() == MainMenu.PLAY) {
             gameState = GameState.PLAYING;
-        }
-        else{
+        } else {
             System.exit(0);
         }
     }
@@ -71,6 +70,7 @@ public class GamePanel extends JPanel {
         }
         for (Enemy enemy : enemies) {
             enemy.chase(player);
+            enemy.keepDistance(enemies);
             if (player.getBounds().intersects(enemy.getBounds())) {
                 player.takeDamage(1);
             }
@@ -78,6 +78,7 @@ public class GamePanel extends JPanel {
         }
 
     }
+
 
     @Override
     protected void paintComponent(Graphics graphics) {

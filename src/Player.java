@@ -10,8 +10,7 @@ public class Player extends Entity {
 
     public Player(double startX, double startY) {
         super(startX, startY, 6, 64);
-        this.x = startX;
-        this.y = startY;
+
 
     }
 
@@ -28,7 +27,7 @@ public class Player extends Entity {
 
 
     }
-
+    @Override
     public void draw(Graphics graphics) {
         boolean hidden=invisibleTicks/6%2==1;
         if (hidden) return;
