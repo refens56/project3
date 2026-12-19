@@ -11,6 +11,7 @@ public class MainMenu {
     private int animationTime = 0;
     private int selectedIndex = 0;
 
+
     public void update() {
         animationTime++;
     }
@@ -108,9 +109,5 @@ public class MainMenu {
         drawCenteredText(graphics, hint, GamePanel.WIDTH / 2, GamePanel.HEIGHT - 40);
     }
 
-    private void drawCenteredText(Graphics2D graphics, String text, int centerX, int baselineY) {
-        FontMetrics metrics = graphics.getFontMetrics();
-        int textWidth = metrics.stringWidth(text);
-        graphics.drawString(text, centerX - textWidth / 2, baselineY);
-    }
+
 }
