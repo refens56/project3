@@ -16,7 +16,6 @@ public class GameOverKeyInput extends KeyAdapter {
         int keyCode = event.getKeyCode();
         if (gamePanel.isGameOver()) {
             if (keyCode == KeyEvent.VK_ENTER) gamePanel.openMenu();
-            return;
         }
 
 
@@ -24,4 +23,3 @@ public class GameOverKeyInput extends KeyAdapter {
 
 }
 
-}

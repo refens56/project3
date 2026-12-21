@@ -1,37 +1,44 @@
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.util.HashSet;
+import java.util.Set;
 
 public class KeyInput extends KeyAdapter {
-    private boolean upPressed,leftPressed,downPressed,rightPressed;
+    private final Set<Integer> pressedKeys = new HashSet<>();
+
     @Override
-    public void keyPressed(KeyEvent event){
-        setKey(event.getKeyCode(),true);
+    public void keyPressed(KeyEvent event) {
+        pressedKeys.add(event.getKeyCode());
 
     }
+
     @Override
-    public void keyReleased(KeyEvent event){
-        setKey(event.getKeyCode(),false);
+    public void keyReleased(KeyEvent event) {
+        pressedKeys.remove(event.getKeyCode());
 
     }
 
-    private void setKey(int keyCode, boolean pressed) {
-        if (keyCode==KeyEvent.VK_W) upPressed=pressed;
-        if (keyCode==KeyEvent.VK_A) leftPressed=pressed;
-        if (keyCode==KeyEvent.VK_D) rightPressed=pressed;
-        if (keyCode==KeyEvent.VK_S) downPressed=pressed;
-
-    }
-    public int getDirectionX(){
-        int directionX=0;
-        if (leftPressed) directionX-=1;
-        if (rightPressed) directionX+=1;
-        return directionX;
-    }
-    public int getDirectionY(){
-        int directionY=0;
-        if (downPressed) directionY+=1;
-        if (upPressed) directionY-=1;
-        return directionY;
+    public int getDirectionX() {
+        return axis(KeyEvent.VK_D,KeyEvent.VK_A);
     }
 
+    public int getDirectionY() {
+        return axis(KeyEvent.VK_S,KeyEvent.VK_W);
+    }
+
+    private int axis(int positiveKey,int negativeKey) {
+        int positive=pressedKeys.contains(positiveKey)? 1:0;
+        int negative=pressedKeys.contains(negativeKey)? 1:0;
+        return positive-negative;
+    }
+    public void clear(){
+        pressedKeys.clear();
+    }
+    public Projectile.Direction getShotDirection(){
+        if (pressedKeys.contains(KeyEvent.VK_UP)) return Projectile.Direction.UP;
+        if (pressedKeys.contains(KeyEvent.VK_DOWN)) return Projectile.Direction.DOWN;
+        if (pressedKeys.contains(KeyEvent.VK_LEFT)) return Projectile.Direction.LEFT;
+        if (pressedKeys.contains(KeyEvent.VK_RIGHT)) return Projectile.Direction.RIGHT;
+        return null;
+    }
 }

@@ -15,8 +15,12 @@ public class Player extends Entity {
     }
 
     public void move(int directionX, int directionY) {
-        x += directionX * speed;
-        y += directionY * speed;
+        double length=Math.hypot(directionX,directionY);
+        if(length>0){
+            x += directionX/length * speed;
+            y += directionY/length * speed;
+        }
+
         if (x < 0) x = 0;
         if (y < 0) y = 0;
         if (x > GamePanel.WIDTH - size) x = GamePanel.WIDTH - size;

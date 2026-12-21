@@ -16,6 +16,7 @@ public abstract class Entity {
     }
     public void takeDamage(int amount){
         hp=Math.max(0,hp-amount);
+
     }
     public boolean isDead() {
         return hp<=0;

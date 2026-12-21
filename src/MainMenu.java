@@ -10,7 +10,11 @@ public class MainMenu {
     private final String[] items = {"PLAY", "EXIT"};
     private int animationTime = 0;
     private int selectedIndex = 0;
+    private final DrawCenteredText textDrawer;
 
+    public MainMenu(DrawCenteredText textDrawer){
+        this.textDrawer=textDrawer;
+    }
 
     public void update() {
         animationTime++;
@@ -19,6 +23,10 @@ public class MainMenu {
     public void moveUp() {
 
         selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+    }
+    public void setPause(boolean paused){
+        items[PLAY]=paused? "Продолжить":"Играть";
+        selectedIndex=PLAY;
     }
 
     public void moveDown() {
@@ -80,9 +88,9 @@ public class MainMenu {
         int titleY = 230 + (int) (Math.sin(animationTime * 0.04) * 8);
         String title = "Волшебник и принцесса";
         graphics.setColor(new Color(0, 0, 0, 160));
-        drawCenteredText(graphics, title, GamePanel.WIDTH / 2 + 4, titleY + 4);
+        textDrawer.drawCenteredText(graphics, title, GamePanel.WIDTH / 2 + 4, titleY + 4);
         graphics.setColor(new Color(255, 215, 90));
-        drawCenteredText(graphics, title, GamePanel.WIDTH / 2, titleY);
+        textDrawer.drawCenteredText(graphics, title, GamePanel.WIDTH / 2, titleY);
     }
 
     private void drawButton(Graphics2D graphics, int index) {
@@ -99,14 +107,14 @@ public class MainMenu {
         graphics.setColor(textColor);
         int textY = bounds.y + bounds.height / 2 + 10;
         int textX = bounds.x + bounds.width / 2;
-        drawCenteredText(graphics, items[index],textX , textY);
+        textDrawer.drawCenteredText(graphics, items[index],textX , textY);
     }
 
     private void drawHint(Graphics2D graphics) {
         graphics.setFont(new Font("SansSerif", Font.PLAIN, 18));
         graphics.setColor(new Color(255, 255, 255, 170));
         String hint = "W/S - выбор, Enter - подтвердить, Esc - в меню из игры";
-        drawCenteredText(graphics, hint, GamePanel.WIDTH / 2, GamePanel.HEIGHT - 40);
+        textDrawer.drawCenteredText(graphics, hint, GamePanel.WIDTH / 2, GamePanel.HEIGHT - 40);
     }
 
 
