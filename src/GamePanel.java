@@ -13,6 +13,7 @@ public class GamePanel extends JPanel {
     public static final int HEIGHT = 800;
 
     private final Timer timer;
+    private final LevelLoader levelLoader = new LevelLoader("/rooms/forest.txt");
     private final DrawCenteredText textDrawer = new DrawCenteredText();
     private final KeyInput keyInput = new KeyInput();
     private GameState gameState = GameState.MENU;
@@ -45,11 +46,9 @@ public class GamePanel extends JPanel {
     }
 
     private void startNewGame() {
-        player = new Player(600, 380);
-        enemies = new ArrayList<>(List.of(new Enemy(200, 150, 10, 2.0, "wolf_0.png"),
-                new Enemy(400, 200, 8, 1.0, "gnome_0.png"),
-                new Enemy(300, 350, 20, 0.7, "bear_0.png"),
-                new Enemy(500, 100, 10, 2.0, "wolf_0.png")));
+        LevelLoader.Room room=levelLoader.createRoom();
+        player=room.getPlayer();
+        enemies=room.getEnemies();
         playedNanos = 0;
         projectiles.clear();
         nextShotAt=0;
