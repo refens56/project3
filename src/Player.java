@@ -31,6 +31,17 @@ public class Player extends Entity {
 
 
     }
+
+    public void teleport(int x,int y){
+        this.x=x;
+        this.y=y;
+    }
+
+
+
+
+
+
     @Override
     public void draw(Graphics graphics) {
         boolean hidden=invisibleTicks/6%2==1;

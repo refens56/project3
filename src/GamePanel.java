@@ -14,6 +14,9 @@ public class GamePanel extends JPanel {
 
     private final Timer timer;
     private final LevelLoader levelLoader = new LevelLoader("/rooms/forest.txt");
+    private final LevelLoader clearingLoader = new LevelLoader("/rooms/clearing.txt");
+    private static final Rectangle EXIT=new Rectangle(WIDTH-80,320,80,80);
+    private boolean inClearing;
     private final DrawCenteredText textDrawer = new DrawCenteredText();
     private final KeyInput keyInput = new KeyInput();
     private GameState gameState = GameState.MENU;
@@ -24,6 +27,7 @@ public class GamePanel extends JPanel {
     private long startedAt;
     private final List<Projectile> projectiles =new ArrayList<>();
     private long nextShotAt;
+
 
 
     public GamePanel() {
@@ -52,6 +56,7 @@ public class GamePanel extends JPanel {
         playedNanos = 0;
         projectiles.clear();
         nextShotAt=0;
+        inClearing=false;
     }
 
     public boolean isInMenu() {
@@ -121,7 +126,18 @@ public class GamePanel extends JPanel {
             gameState = GameState.GAME_OVER;
             keyInput.clear();
         }
+        if (!inClearing && enemies.isEmpty() && player.getBounds().intersects(EXIT)){
+            enterClearing();
+        }
+    }
 
+    private void enterClearing(){
+        LevelLoader.Room room=clearingLoader.createRoom();
+        Rectangle spawn= room.getPlayer().getBounds();
+        player.teleport(spawn.x, spawn.y);
+        enemies=room.getEnemies();
+        projectiles.clear();
+        inClearing=true;
     }
 
     private void updateProjectiles() {
@@ -153,7 +169,10 @@ public class GamePanel extends JPanel {
             mainMenu.draw(graphics2D);
             return;
         }
-
+        if (!inClearing){
+            graphics2D.setColor(enemies.isEmpty()? Color.YELLOW:Color.DARK_GRAY);
+            graphics2D.fill(EXIT);
+        }
         player.draw(graphics2D);
         for (Enemy enemy : enemies) {
             enemy.draw(graphics2D);
